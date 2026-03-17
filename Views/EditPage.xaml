@@ -1,0 +1,62 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentPicker.Views.EditPage"
+             Title="Edycja Listy Klasy">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20" RowSpacing="10">
+        <Frame StyleClass="student-frame">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Dodaj nowego ucznia:" StyleClass="header-label" />
+                <Entry x:Name="NewStudentName" Placeholder="Imię" StyleClass="main-entry" />
+                <Entry x:Name="NewStudentSurname" Placeholder="Nazwisko" StyleClass="main-entry" />
+                <Entry x:Name="NewStudentId" Placeholder="Numer w dzienniku" Keyboard="Numeric" StyleClass="main-entry" />
+                <Button Text="Dodaj do listy" Clicked="OnAddClicked" StyleClass="add-button" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <CollectionView Grid.Row="1" x:Name="StudentsList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10,15" StyleClass="item-frame">
+                        <Grid ColumnDefinitions="40, *, *, Auto, Auto" ColumnSpacing="10">
+
+                            <Entry Text="{Binding Id}" 
+                                Keyboard="Numeric" 
+                                WidthRequest="40" 
+                                VerticalOptions="Center" 
+                                StyleClass="list-entry" />
+
+                            <Entry Grid.Column="1" 
+                                Text="{Binding Name}" 
+                                Placeholder="Imię"
+                                VerticalOptions="Center" 
+                                StyleClass="list-entry" />
+
+                            <Entry Grid.Column="2" 
+                                Text="{Binding Surname}" 
+                                Placeholder="Nazwisko"
+                                VerticalOptions="Center" 
+                                StyleClass="list-entry" />
+
+                            <VerticalStackLayout Grid.Column="3" 
+                                VerticalOptions="Center" 
+                                HorizontalOptions="Center"
+                                Margin="5,0">
+                                <Label Text="Obecny" FontSize="10" HorizontalOptions="Center"/>
+                                <CheckBox IsChecked="{Binding isPresent}" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="4" 
+                                Text="X" 
+                                StyleClass="delete-button" 
+                                Clicked="OnDeleteClicked" 
+                                CommandParameter="{Binding .}"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="ZAPISZ WSZYSTKIE ZMIANY" Clicked="OnSaveClicked" StyleClass="save-button"/>
+    </Grid>
+</ContentPage>

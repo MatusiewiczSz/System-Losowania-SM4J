@@ -1,0 +1,46 @@
+Label {
+    color: white;
+}
+
+.student-frame {
+    border-color: #512BD4;
+    padding: 15;
+    background-color: #121212;
+}
+
+.header-label {
+    font-weight: bold;
+    font-size: 18;
+    color: white;
+}
+
+.main-entry {
+    background-color: #1e1e1e;
+    color: white;
+    placeholder-color: #888888;
+    height: 40;
+    margin: 2;
+}
+
+.list-entry {
+    color: white;
+    font-size: 14;
+    background-color: transparent;
+    height: -1;
+    padding: 5;
+}
+
+.item-frame {
+    background-color: #121212;
+    border-color: #333333;
+    min-height: 70;
+}
+
+.result-text {
+    text-align: center;
+    max-width: 300;
+}
+
+* {
+    -maui-shell-title: #02c736;
+}
