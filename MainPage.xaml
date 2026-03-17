@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentPicker.MainPage">
+
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25">
+            <!--<Image Source="dotnet_bot.png" HeightRequest="185" Aspect="AspectFit" />-->
+            <Picker x:Name="ClassPicker" Title="Wybierz klasę" SelectedIndexChanged="OnClassSelected" />
+            <Button Text="Usuń" Clicked="OnDeleteClassClicked" BackgroundColor="PaleVioletRed" TextColor="White" Grid.Column="1" />
+            <BoxView HeightRequest="1" Color="Gray" />
+
+            <VerticalStackLayout Spacing="10">
+                <Button Text="Wczytaj listę uczniów" Clicked="OnLoadClicked" StyleClass="action-button" />
+                <Button Text="Dodaj nową klasę" Clicked="OnAddNewClassClicked" StyleClass="action-button" />
+                <Button Text="Edytuj listę uczniów" Clicked="OnEditClicked" StyleClass="action-button" />
+
+                <Frame StyleClass="result-frame">
+                    <Label x:Name="ResultLabel" Text="Kogo wylosować?" StyleClass="result-text" />
+                </Frame>
+
+                <Button Text="Losuj ucznia" Clicked="OnDrawClicked" StyleClass="draw-button" />
+            </VerticalStackLayout>
+
+            <Label x:Name="DrawnField" Text="" StyleClass="sub-headline" />
+
+            <Label x:Name="LuckyNumberLabel" Text="" HorizontalOptions="Center" FontSize="18" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
